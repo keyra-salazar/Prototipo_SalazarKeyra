@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Mis Grupos — {{ docente.nombre_completo }}</h3>
+<div class="row g-3">
+  {% for g in grupos %}
+  <div class="col-md-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <h5>{{ g.materia.nombre }}</h5>
+      <p class="text-muted small mb-2">Periodo: {{ g.periodo }} | Inscritos: {{ g.inscripciones|length }}/{{ g.cupo_maximo }}</p>
+      <a href="{{ url_for('docente.calificaciones', id_grupo=g.id_grupo) }}" class="btn btn-sm btn-dark">Calificaciones</a>
+      <a href="{{ url_for('docente.asistencia', id_grupo=g.id_grupo) }}" class="btn btn-sm btn-outline-dark">Asistencia</a>
+      <a href="{{ url_for('estudiante.lista_grupo_pdf', id_grupo=g.id_grupo) }}" class="btn btn-sm btn-outline-primary">Lista PDF</a>
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Grupos y Asignación Docente (RF-03)</h3>
+<form method="post" class="card card-body mb-4 shadow-sm">
+  <div class="row g-2">
+    <div class="col-md-3">
+      <select name="id_materia" class="form-select" required>
+        {% for m in materias %}<option value="{{ m.id_materia }}">{{ m.clave }} - {{ m.nombre }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select name="id_docente" class="form-select" required>
+        {% for d in docentes %}<option value="{{ d.id_docente }}">{{ d.nombre_completo }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2"><input name="periodo" class="form-control" value="2026-2" placeholder="Periodo"></div>
+    <div class="col-md-2"><input type="date" name="fecha_fin_examenes" class="form-control" title="Fin de exámenes (RN-03)"></div>
+    <div class="col-md-2"><button class="btn btn-dark w-100">Crear grupo</button></div>
+  </div>
+</form>
+<table class="table table-striped bg-white shadow-sm">
+  <thead><tr><th>ID</th><th>Materia</th><th>Docente</th><th>Periodo</th><th>Cupo</th><th>Acciones</th></tr></thead>
+  <tbody>
+  {% for g in grupos %}
+    <tr>
+      <td>{{ g.id_grupo }}</td>
+      <td>{{ g.materia.nombre }}</td>
+      <td>{{ g.docente.nombre_completo }}</td>
+      <td>{{ g.periodo }}</td>
+      <td>{{ g.inscripciones|length }} / {{ g.cupo_maximo }}</td>
+      <td>
+        <a href="{{ url_for('estudiante.lista_grupo_pdf', id_grupo=g.id_grupo) }}" class="btn btn-sm btn-outline-primary">Acta PDF</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

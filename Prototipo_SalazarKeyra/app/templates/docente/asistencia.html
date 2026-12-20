@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Pase de Lista — {{ grupo.materia.nombre }} ({{ hoy }})</h3>
+<form method="post">
+  <table class="table table-striped bg-white shadow-sm">
+    <thead><tr><th>Matrícula</th><th>Alumno</th><th>Estado</th></tr></thead>
+    <tbody>
+    {% for ins in grupo.inscripciones %}
+      <tr>
+        <td>{{ ins.alumno.matricula }}</td>
+        <td>{{ ins.alumno.nombre_completo }}</td>
+        <td>
+          <select name="est_{{ ins.id_inscripcion }}" class="form-select form-select-sm">
+            <option value="PRESENTE">Presente</option>
+            <option value="RETARDO">Retardo</option>
+            <option value="FALTA">Falta</option>
+          </select>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <button class="btn btn-dark">Registrar asistencia</button>
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Inscripciones (RF-02, RN-01, RN-02)</h3>
+<form method="post" class="card card-body mb-4 shadow-sm">
+  <div class="row g-2">
+    <div class="col-md-5">
+      <select name="id_alumno" class="form-select" required>
+        {% for a in alumnos %}<option value="{{ a.id_alumno }}">{{ a.matricula }} - {{ a.nombre_completo }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-5">
+      <select name="id_grupo" class="form-select" required>
+        {% for g in grupos %}<option value="{{ g.id_grupo }}">{{ g.materia.nombre }} ({{ g.inscripciones|length }}/{{ g.cupo_maximo }})</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-dark w-100">Inscribir</button></div>
+  </div>
+</form>
+<table class="table table-striped bg-white shadow-sm">
+  <thead><tr><th>Alumno</th><th>Materia</th><th>Periodo</th><th>Fecha</th></tr></thead>
+  <tbody>
+  {% for ins in inscripciones %}
+    <tr><td>{{ ins.alumno.nombre_completo }}</td><td>{{ ins.grupo.materia.nombre }}</td><td>{{ ins.grupo.periodo }}</td><td>{{ ins.fecha_inscripcion }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

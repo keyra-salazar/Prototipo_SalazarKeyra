@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Gestión de Alumnos (RF-01, RF-08)</h3>
+<form method="post" class="card card-body mb-4 shadow-sm">
+  <div class="row g-2">
+    <div class="col-md-4"><input name="nombre_completo" class="form-control" placeholder="Nombre completo" required></div>
+    <div class="col-md-4"><input type="email" name="correo" class="form-control" placeholder="Correo institucional" required></div>
+    <div class="col-md-2"><input name="telefono" class="form-control" placeholder="Teléfono"></div>
+    <div class="col-md-2"><button class="btn btn-dark w-100">Registrar</button></div>
+  </div>
+</form>
+<table class="table table-striped bg-white shadow-sm">
+  <thead><tr><th>Matrícula</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Actualizar</th></tr></thead>
+  <tbody>
+  {% for a in alumnos %}
+    <tr>
+      <td>{{ a.matricula }}</td>
+      <td>{{ a.nombre_completo }}</td>
+      <td>{{ a.usuario.correo }}</td>
+      <td>{{ a.telefono or '-' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin.actualizar_contacto', id_alumno=a.id_alumno) }}" class="d-flex gap-1">
+          <input name="telefono" class="form-control form-control-sm" value="{{ a.telefono or '' }}">
+          <button class="btn btn-sm btn-outline-dark">Guardar</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar Sesión - SICE{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="text-center mb-3">Acceso al SICE</h3>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Correo institucional</label>
+            <input type="email" name="correo" class="form-control" required placeholder="admin@sice.edu.mx">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <button class="btn btn-dark w-100">Iniciar sesión</button>
+        </form>
+        <hr>
+        <p class="small text-muted mb-1"><strong>Cuentas demo (contraseña: <code>123456</code>):</strong></p>
+        <ul class="small text-muted mb-0">
+          <li>Admin: <code>admin@sice.edu.mx</code></li>
+          <li>Docente: <code>docente@sice.edu.mx</code></li>
+          <li>Estudiante: <code>alumno@sice.edu.mx</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

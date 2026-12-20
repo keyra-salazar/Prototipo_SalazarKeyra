@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Auditoría de Cambios en Calificaciones (RF-11)</h3>
+<table class="table table-striped bg-white shadow-sm">
+  <thead><tr><th>Fecha/Hora</th><th>Usuario</th><th>Alumno / Materia</th><th>Anterior</th><th>Nuevo</th></tr></thead>
+  <tbody>
+  {% for log in logs %}
+    <tr>
+      <td>{{ log.fecha_cambio.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      <td>{{ log.usuario.correo }}</td>
+      <td>{{ log.calificacion.inscripcion.alumno.nombre_completo }} — {{ log.calificacion.inscripcion.grupo.materia.nombre }}</td>
+      <td>{{ log.valor_anterior if log.valor_anterior is not none else '-' }}</td>
+      <td>{{ log.valor_nuevo if log.valor_nuevo is not none else '-' }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
